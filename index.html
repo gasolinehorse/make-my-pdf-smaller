@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Make My PDF Smaller: Compress a PDF Without Uploading It</title>
+  <meta name="description" content="Compress a PDF for free, right in your browser. No upload, no login. See the real size of three versions, then download the one you want. Text stays selectable.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e6f2">
+  <!-- The browser itself blocks this page from contacting any other site. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><img src="icon.svg" width="34" height="34" alt="">Make My PDF Smaller</h1>
+    <a href="#know">Good to know</a>
+  </header>
+
+  <main>
+    <section id="tool" aria-label="PDF compressor">
+      <div id="paper">
+        <p id="original">Drop a PDF here</p>
+        <div id="sheet" hidden></div>
+        <p id="caption" hidden></p>
+      </div>
+
+      <div id="side">
+        <div id="start">
+          <h2>Shrink a PDF without uploading it</h2>
+          <p>You get three sizes to pick from. Photos and scans shrink the most, and text stays selectable.</p>
+          <button id="choose" class="main" type="button">Choose a PDF</button>
+          <p class="note">Free, with no login. Your file never leaves your device.</p>
+        </div>
+
+        <div id="ask" hidden>
+          <h2 id="ask-title" tabindex="-1"></h2>
+          <p id="ask-text"></p>
+          <div class="buttons">
+            <button id="go" class="main" type="button">Compress anyway</button>
+            <button id="stop" type="button">Choose another PDF</button>
+          </div>
+          <p class="note">Your original file won’t be changed.</p>
+        </div>
+
+        <div id="work" hidden>
+          <h2 id="headline" tabindex="-1"></h2>
+          <p id="detail"></p>
+          <div id="busy">
+            <label id="step" for="bar"></label>
+            <progress id="bar"></progress>
+            <button id="cancel" type="button">Cancel</button>
+          </div>
+          <fieldset id="versions" hidden>
+            <legend>Pick a version</legend>
+            <label class="row">
+              <input type="radio" name="level" value="smallest">
+              <span class="name">Smallest <small>72 DPI. Photos look soft up close.</small></span>
+              <span class="size" data-size="smallest"></span>
+            </label>
+            <label class="row">
+              <input type="radio" name="level" value="balanced" checked>
+              <span class="name">Balanced <small>150 DPI. Clear on screen.</small></span>
+              <span class="size" data-size="balanced"></span>
+            </label>
+            <label class="row">
+              <input type="radio" name="level" value="high">
+              <span class="name">High Quality <small>220 DPI. Good for printing.</small></span>
+              <span class="size" data-size="high"></span>
+            </label>
+          </fieldset>
+          <p id="caution" class="note" hidden></p>
+          <div id="finish" class="buttons" hidden>
+            <a id="download" class="main" download>Download</a>
+            <button id="again" type="button">Choose another PDF</button>
+          </div>
+        </div>
+
+        <div id="problem" hidden>
+          <h2 id="problem-title" tabindex="-1"></h2>
+          <p id="problem-text"></p>
+          <button id="retry" class="main" type="button">Choose another PDF</button>
+        </div>
+      </div>
+      <input id="file" type="file" accept="application/pdf,.pdf" aria-label="PDF file" hidden>
+      <p id="live" class="sr" role="status"></p>
+    </section>
+
+    <section id="know">
+      <h2>Good to know</h2>
+      <div class="grid">
+        <div>
+          <h3>What makes a PDF smaller?</h3>
+          <p>Mostly the pictures. Phone photos and scans hold far more detail than a page can show. This tool lowers their resolution and saves them again as JPEGs. Fewer dots mean a smaller file and less fine detail.</p>
+        </div>
+        <div>
+          <h3>Which version should I pick?</h3>
+          <p>Balanced suits most files. Pick Smallest when an email or form has a strict size limit. Pick High Quality if someone will print it. You can switch and compare before you download.</p>
+        </div>
+        <div>
+          <h3>Is my file uploaded?</h3>
+          <p>No. The compressor is downloaded to your browser and runs there. The page is also set to block connections to any other website, so your file has nowhere to go.</p>
+        </div>
+        <div>
+          <h3>Why didn’t my file shrink?</h3>
+          <p>It’s probably small already. A PDF that is mostly text has little to remove. When a version isn’t smaller, the page tells you to keep your original.</p>
+        </div>
+        <div>
+          <h3>What might be lost?</h3>
+          <p>Signatures stop being valid, and form fields turn into plain text. Comments may become part of the page. Hidden tags that help screen readers are removed, so keep the original if someone relies on them.</p>
+        </div>
+        <div>
+          <h3>How big can the PDF be?</h3>
+          <p>There’s no set limit, but your device needs enough free memory. A computer handles 50 MB and more. A phone may run out sooner, and the page may reload if it does.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Compression by <a href="https://www.ghostscript.com/">Ghostscript</a>, built for browsers by <a href="https://github.com/jsscheller/ghostscript-wasm">ghostscript-wasm</a>. Free software under the <a href="LICENSE">AGPL 3.0 license</a>.<span id="source" hidden> <a href="https://github.com/">Source code for this site</a></span></p>
+  </footer>
+  <noscript><p>This page needs JavaScript to compress files on your device.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
