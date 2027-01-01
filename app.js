@@ -1,8 +1,8 @@
 // The page: picking a file, showing progress and offering the results.
 // All PDF work happens in worker.js.
 
-// Set this if the site moves off github.io, for example to a custom domain.
-const SOURCE = '';
+// The AGPL asks for a link to the source, so it has to work on any address.
+const SOURCE = 'https://github.com/gasolinehorse/make-my-pdf-smaller';
 
 const ORDER = ['balanced', 'smallest', 'high'];
 const NAMES = { smallest: 'Smallest', balanced: 'Balanced', high: 'High Quality' };
@@ -257,7 +257,7 @@ async function open(picked) {
   finish(repaired);
 }
 
-function finish(repaired) {
+function finish(repaired, stopped) {
   stopWorker();
   $('busy').hidden = true;
   const none = ORDER.every(name => results[name]?.blob && !smaller(results[name]));
@@ -265,7 +265,10 @@ function finish(repaired) {
   $('caution').hidden = !repaired || none;
   $('caution').textContent = 'Your file has some damage that was repaired along the way. Check every page before you use the new copy.';
   draw();
-  announce(none ? 'This PDF is already small. Keep your original.' : 'All versions are done.');
+  const made = ORDER.filter(name => results[name]?.blob).map(name => NAMES[name]);
+  if (stopped) announce(`Stopped. Finished: ${made.join(' and ')}.`);
+  else if (none) announce('This PDF is already small. Keep your original.');
+  else announce(made.length === ORDER.length ? 'All versions are done.' : `Done. Finished: ${made.join(' and ')}.`);
 }
 
 $('cancel').onclick = () => {
@@ -278,7 +281,7 @@ $('cancel').onclick = () => {
   task += 1;
   for (const name of ORDER) if (!results[name]?.blob) results[name] = { stopped: true };
   if (results[chosen()].stopped) document.querySelector(`[value=${ORDER.find(name => results[name].blob)}]`).checked = true;
-  finish(false);
+  finish(false, true);
   $('headline').focus();
 };
 
@@ -298,11 +301,7 @@ addEventListener('drop', event => {
   if (event.dataTransfer.files[0]) open(event.dataTransfer.files[0]);
 });
 
-const pages = location.hostname.match(/^([\w-]+)\.github\.io$/);
-const source = SOURCE || (pages && `https://github.com/${pages[1]}/${location.pathname.split('/')[1] || location.hostname}`);
-if (source) {
-  $('source').hidden = false;
-  $('source').querySelector('a').href = source;
-}
+$('source').hidden = false;
+$('source').querySelector('a').href = SOURCE;
 
 reset();

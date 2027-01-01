@@ -14,7 +14,7 @@ Then open http://localhost:8000. Opening `index.html` directly from disk won't w
 
 ## Put it on GitHub Pages
 
-Push this folder to a public repository, then turn on Pages for the main branch in the repository settings. There is no build step. On a `github.io` address the footer links to the source by itself. For a custom domain, set `SOURCE` at the top of `app.js`.
+Push this folder to a public repository, then turn on Pages for the main branch in the repository settings. There is no build step. The footer links to the source on any address. If you fork this, change `SOURCE` at the top of `app.js` to your own repository.
 
 ## How it works
 
